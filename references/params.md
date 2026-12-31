@@ -5,7 +5,7 @@
 | 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | `photos` | `string[]` | 是 | 无 | 工作区相对路径数组，支持 1 张或 2 张人像照片（2 张按 `A / B / A` 三段切镜；仅 1 张时自动生成微倾特写构图作为 B 段）。 |
-| `text` | `string[]` | 否 | `["forget", "bye", "coffee"]` | 3 组可改文字槽位，分别驱动 3 段镜头的落字字符池（支持英文与中文字符）。 |
+| `text` | `string[]` | 否 | `["forget", "bye", "coffee"]` | 3 组可改文字槽位，分别驱动 3 段镜头的落字字符池；默认纯英文（仅用户明确要求时支持中文兜底）。 |
 | `eyes` | `number[] \| number[][]` | 否 | `null` | 可选眼位覆盖坐标 `[lx, ly, rx, ry]` 或 `[[lx1,ly1,rx1,ry1], [lx2,ly2,rx2,ry2]]`（支持 `0~1` 归一化或原图像素坐标）。省略时自动估计双眼位置。 |
 | `focus` | `[number, number] \| number[][]` | 否 | `[[0.5,0.42],[0.5,0.42]]` | 逐图 3:4 裁切焦点归一化坐标。 |
 | `audio_mode` | `"synth" \| "mute"` | 否 | `"synth"` | 音频模式：`"synth"` 使用离线纯 NumPy 合成氛围音乐盒配乐（44.1kHz 立体声转 AAC 128k）；`"mute"` 输出静音视频。 |
@@ -40,5 +40,5 @@
 ## 5. 随包字体与离线许可
 
 - `assets/fonts/Inter-SemiBold.ttf`（SIL Open Font License 1.1）
-- `assets/fonts/ZCOOLKuaiLe-Regular.ttf`（SIL Open Font License 1.1，中文字符回退）
+- `assets/fonts/ZCOOLKuaiLe-Regular.ttf`（SIL Open Font License 1.1，仅在用户明确指定中文文案时的字形兜底）
 - `assets/fonts/OFL.txt`（完整许可正文）
